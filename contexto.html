@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contexto Histórico</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =====================================
+           CORTINA AZUL MARINO
+           ===================================== */
+
+        .page-curtain{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:linear-gradient(
+                135deg,
+                #0f172a,
+                #182848,
+                #243b55
+            );
+            z-index:99999;
+            transform:translateY(0);
+            pointer-events:none;
+        }
+
+        .page-curtain.open{
+            animation:curtainOpen 1s ease-in-out forwards;
+        }
+
+        .page-curtain.close{
+            animation:curtainClose 1s ease-in-out forwards;
+        }
+
+        @keyframes curtainOpen{
+            from{
+                transform:translateY(0);
+            }
+            to{
+                transform:translateY(-100%);
+            }
+        }
+
+        @keyframes curtainClose{
+            from{
+                transform:translateY(-100%);
+            }
+            to{
+                transform:translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- CORTINA -->
+<div class="page-curtain"></div>
+
+<nav class="navbar">
+    <div class="nav-brand">Proyecto STEAM</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="clasificador.html">Clasificador IA</a></li>
+        <li><a href="contexto.html" class="active">Contexto Histórico</a></li>
+        <li><a href="video.html">Video</a></li>
+        <li><a href="equipo.html">Acerca de</a></li>
+    </ul>
+</nav>
+
+<header>
+    <h1>Contexto Histórico de la Filosofía Antigua</h1>
+    <p>Línea de tiempo sobre el origen y desarrollo de la filosofía antigua.</p>
+</header>
+
+<main class="content-section">
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <h3>3000–1200 a.C.</h3>
+            <p><strong>Primeras civilizaciones</strong></p>
+            <p>Las culturas de Egipto y Mesopotamia explicaban el mundo mediante mitos, dioses y creencias religiosas.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>1200–800 a.C.</h3>
+            <p><strong>Desarrollo de Grecia</strong></p>
+            <p>Surgen las ciudades-estado (polis) como Atenas y Esparta. Se fortalecen el comercio y los intercambios culturales.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Siglo VI a.C.</h3>
+            <p><strong>Nacimiento de la filosofía</strong></p>
+            <p>Los filósofos presocráticos buscan explicar el origen del universo mediante la razón y no por mitos.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Siglo V a.C.</h3>
+            <p><strong>Auge de Atenas</strong></p>
+            <p>La democracia impulsa el pensamiento crítico y aparecen filósofos como :contentReference[oaicite:0]{index=0}.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Siglo IV a.C.</h3>
+            <p><strong>Grandes filósofos clásicos</strong></p>
+            <p>:contentReference[oaicite:1]{index=1} y :contentReference[oaicite:2]{index=2} desarrollan teorías sobre ética, política, ciencia y conocimiento.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>323–30 a.C.</h3>
+            <p><strong>Periodo Helenístico</strong></p>
+            <p>Después de :contentReference[oaicite:3]{index=3}, las ideas griegas se expanden y nacen corrientes como el estoicismo y el epicureísmo.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Siglo I–V d.C.</h3>
+            <p><strong>Influencia romana</strong></p>
+            <p>La filosofía griega se integra al Imperio Romano y prepara el paso a la filosofía medieval.</p>
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    Proyecto STEAM · Transversalidad Educativa
+</footer>
+
+<script>
+/* =====================================
+   APERTURA DE CORTINA
+   ===================================== */
+
+window.addEventListener("load", () => {
+    const curtain = document.querySelector(".page-curtain");
+    curtain.classList.add("open");
+});
+
+/* =====================================
+   CAMBIO DE PÁGINA CON CORTINA
+   ===================================== */
+
+document.querySelectorAll("a").forEach(link => {
+
+    const href = link.getAttribute("href");
+
+    if (
+        href &&
+        !href.startsWith("#") &&
+        !href.startsWith("javascript") &&
+        !link.hasAttribute("target")
+    ) {
+
+        link.addEventListener("click", function(e) {
+
+            e.preventDefault();
+
+            const curtain = document.querySelector(".page-curtain");
+
+            curtain.classList.remove("open");
+            curtain.classList.add("close");
+
+            setTimeout(() => {
+                window.location.href = href;
+            }, 1000);
+
+        });
+
+    }
+
+});
+</script>
+
+</body>
+</html>

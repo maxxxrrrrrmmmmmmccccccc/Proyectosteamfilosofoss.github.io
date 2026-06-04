@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corrientes del Pensamiento | Inicio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =====================================
+           CORTINA AZUL MARINO
+           ===================================== */
+
+        .page-curtain{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:linear-gradient(
+                135deg,
+                #0f172a,
+                #182848,
+                #243b55
+            );
+            z-index:99999;
+            transform:translateY(0);
+        }
+
+        .page-curtain.open{
+            animation:curtainOpen 1s ease-in-out forwards;
+        }
+
+        .page-curtain.close{
+            animation:curtainClose 1s ease-in-out forwards;
+        }
+
+        @keyframes curtainOpen{
+            from{
+                transform:translateY(0);
+            }
+            to{
+                transform:translateY(-100%);
+            }
+        }
+
+        @keyframes curtainClose{
+            from{
+                transform:translateY(-100%);
+            }
+            to{
+                transform:translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- CORTINA -->
+<div class="page-curtain"></div>
+
+<nav class="navbar">
+    <div class="nav-brand">Proyecto STEAM</div>
+    <ul class="nav-links">
+        <li><a href="index.html" class="active">Inicio</a></li>
+        <li><a href="clasificador.html">Clasificador IA</a></li>
+        <li><a href="contexto.html">Contexto Histórico</a></li>
+        <li><a href="video.html">Video</a></li>
+        <li><a href="equipo.html">Acerca de</a></li>
+    </ul>
+</nav>
+
+<!-- Espacio para Banner -->
+<section class="banner-container">
+    <img src="banner.jpg" alt="Banner Filosofía" class="banner-img">
+</section>
+
+<header class="hero-banner">
+    <h1>Corrientes del Pensamiento</h1>
+    <p>
+        Explorando la historia de la filosofía a través de la Inteligencia Artificial y la Visión Computacional.
+    </p>
+
+    <a href="clasificador.html"
+       class="btn btn-primary"
+       style="display:inline-block; margin-top:20px; width:auto;">
+        Probar Clasificador
+    </a>
+</header>
+
+<main class="content-section">
+
+    <h2>¿De qué trata esta plataforma?</h2>
+
+    <p>
+        Este portafolio interactivo es el resultado de la integración entre la tecnología y las humanidades. Aquí entrenamos un modelo de Inteligencia Artificial (Teachable Machine) capaz de reconocer a distintos pensadores y filósofos mediante el uso de la cámara o imágenes.
+    </p>
+
+    <p>
+        Navega por las distintas secciones para explorar la línea de tiempo histórica de las ideas, visualizar nuestro documental en video y conocer al equipo detrás del desarrollo.
+    </p>
+
+</main>
+
+<section class="content-section">
+
+    <h2>Introducción a la Filosofía Antigua</h2>
+
+    <p>
+        La filosofía antigua representa el inicio del pensamiento racional en la historia de la humanidad. Surge aproximadamente en el siglo VI a.C. en la antigua Grecia, cuando los seres humanos comienzan a cuestionarse el origen del mundo, la naturaleza de la realidad, el conocimiento y la existencia, dejando atrás las explicaciones basadas únicamente en mitos, creencias religiosas e incluso la magia.
+    </p>
+
+    <p>
+        Este periodo se ve profundamente influenciado por el desarrollo de las primeras civilizaciones organizadas, el crecimiento de las ciudades-estado como Atenas y el intercambio cultural en el mundo mediterráneo. Estos cambios permitieron que surgieran pensadores que buscaban explicar el universo mediante la razón, dando origen a las primeras bases de la ciencia, la ética y la política.
+    </p>
+
+    <p>
+        Filósofos como Tales de Mileto, Heráclito, Parménides, Sócrates, Platón y Aristóteles marcaron esta etapa con ideas fundamentales sobre el origen de todas las cosas, la naturaleza del cambio, el conocimiento y la forma en que debemos vivir en sociedad. Sus reflexiones no solo definieron la filosofía antigua, sino que también sentaron las bases del pensamiento occidental.
+    </p>
+
+</section>
+
+<footer>
+    Proyecto STEAM · Transversalidad Educativa
+</footer>
+
+<script>
+/* =====================================
+   APERTURA DE CORTINA
+   ===================================== */
+
+window.addEventListener("load", () => {
+    const curtain = document.querySelector(".page-curtain");
+    curtain.classList.add("open");
+});
+
+/* =====================================
+   CAMBIO DE PÁGINA CON CORTINA
+   ===================================== */
+
+document.querySelectorAll("a").forEach(link => {
+
+    const href = link.getAttribute("href");
+
+    if (
+        href &&
+        !href.startsWith("#") &&
+        !href.startsWith("javascript") &&
+        !link.hasAttribute("target")
+    ) {
+
+        link.addEventListener("click", function(e) {
+
+            e.preventDefault();
+
+            const curtain = document.querySelector(".page-curtain");
+
+            curtain.classList.remove("open");
+            curtain.classList.add("close");
+
+            setTimeout(() => {
+                window.location.href = href;
+            }, 1000);
+
+        });
+
+    }
+
+});
+</script>
+
+</body>
+</html>
